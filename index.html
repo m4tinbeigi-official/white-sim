@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیم کارت سفید روی سیاه</title>
+    <link rel="stylesheet" href="assets/fonts/Vazir.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/logo.png">
+</head>
+<body>
+    <!-- نوار ناوبری -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/images/logo.png" alt="لوگو">
+                <span>سیم کارت سفید روی سیاه</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#people">افراد</a>
+                <a href="#companies">شرکت‌ها</a>
+                <a href="#news">اخبار</a>
+                <a href="#about">درباره</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هدر -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>سیم کارت سفید روی سیاه</h1>
+            <p>شفافیت در دسترسی‌های ویژه ارتباطی</p>
+        </div>
+    </header>
+
+    <!-- نوار جستجو -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="globalSearch" placeholder="جستجو بر اساس نام، نام خانوادگی، شرکت یا موقعیت شغلی...">
+                <button onclick="searchPeople()">🔍 جستجو</button>
+            </div>
+            <div class="filter-options">
+                <select id="companyFilter">
+                    <option value="">همه شرکت‌ها</option>
+                </select>
+                <select id="verifiedFilter">
+                    <option value="">همه وضعیت‌ها</option>
+                    <option value="verified">تایید شده</option>
+                    <option value="unverified">تایید نشده</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش افراد -->
+    <main class="container" id="people">
+        <h2>فهرست افراد</h2>
+        <div id="peopleGrid" class="people-grid">
+            <!-- افراد اینجا با JavaScript پر می‌شوند -->
+        </div>
+    </main>
+
+    <!-- بخش شرکت‌ها -->
+    <section class="companies-section" id="companies">
+        <div class="container">
+            <h2>شرکت‌ها</h2>
+            <div id="companiesGrid" class="companies-grid">
+                <!-- شرکت‌ها اینجا پر می‌شوند -->
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش اخبار -->
+    <section class="news-section" id="news">
+        <div class="container">
+            <h2>آخرین اخبار</h2>
+            <div id="newsGrid" class="news-grid">
+                <!-- اخبار اینجا پر می‌شوند -->
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="footer">
+        <div class="container">
+            <p>پروژه سیم کارت سفید روی سیاه - شفافیت برای همه</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "siteTitle": "سیم کارت سفید روی سیاه",
+  "siteDescription": "فهرست شفاف دارندگان سیم کارت سفید",
+  "companies": [
+    {
+      "id": 1,
+      "name": "شرکت ارتباطات سیار",
+      "nameEn": "Mobile Telecommunications Company",
+      "logo": "assets/images/companies/mci.png",
+      "description": "ارائه‌دهنده خدمات ارتباطی"
+    }
+  ],
+  "people": [
+    {
+      "id": 101,
+      "firstName": "محمد",
+      "firstNameEn": "Mohammad",
+      "lastName": "رضایی",
+      "lastNameEn": "Rezaei",
+      "position": "مدیر عامل",
+      "positionEn": "CEO",
+      "companyId": 1,
+      "profileImage": "assets/images/people/person1.jpg",
+      "twitter": {
+        "username": "mrezaei",
+        "displayName": "Mohammad Rezaei",
+        "verified": true,
+        "dateJoined": "2012-03-15",
+        "accountBasedIn": "Iran",
+        "usernameChanged": false,
+        "connectedVia": "Twitter for iPhone"
+      },
+      "whiteSim": {
+        "number": "09361234567",
+        "activationDate": "2020-01-15",
+        "status": "active"
+      }
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "آغاز توزیع سیم‌کارت‌های سفید در ایران",
+      "excerpt": "شرکت‌های ارتباطی از امروز توزیع سیم‌کارت‌های سفید را آغاز کردند...",
+      "date": "2024-01-15",
+      "link": "#"
+    }
+  ]
+}
