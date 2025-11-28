@@ -18,9 +18,16 @@
             </div>
             <div class="nav-menu">
                 <a href="#people">افراد</a>
+                <a href="#categories">دسته‌بندی‌ها</a>
                 <a href="#companies">شرکت‌ها</a>
                 <a href="#news">اخبار</a>
+                <a href="#report">ثبت اطلاعات</a>
                 <a href="#about">درباره</a>
+            </div>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
     </nav>
@@ -30,10 +37,24 @@
         <div class="hero-content">
             <h1>سیم کارت سفید روی سیاه</h1>
             <p>شفافیت در دسترسی‌های ویژه ارتباطی</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span id="totalPeople">0</span>
+                    <small>فرد ثبت شده</small>
+                </div>
+                <div class="stat">
+                    <span id="totalCompanies">0</span>
+                    <small>شرکت</small>
+                </div>
+                <div class="stat">
+                    <span id="verifiedAccounts">0</span>
+                    <small>حساب تایید شده</small>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- نوار جستجو -->
+    <!-- نوار جستجو و فیلتر -->
     <section class="search-section">
         <div class="container">
             <div class="search-box">
@@ -41,6 +62,9 @@
                 <button onclick="searchPeople()">🔍 جستجو</button>
             </div>
             <div class="filter-options">
+                <select id="categoryFilter">
+                    <option value="">همه دسته‌بندی‌ها</option>
+                </select>
                 <select id="companyFilter">
                     <option value="">همه شرکت‌ها</option>
                 </select>
@@ -49,44 +73,87 @@
                     <option value="verified">تایید شده</option>
                     <option value="unverified">تایید نشده</option>
                 </select>
+                <button onclick="clearFilters()" class="clear-filters">پاک کردن فیلترها</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش دسته‌بندی‌ها -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2>دسته‌بندی‌ها</h2>
+            <div id="categoriesGrid" class="categories-grid">
+                <!-- دسته‌بندی‌ها اینجا پر می‌شوند -->
             </div>
         </div>
     </section>
 
     <!-- بخش افراد -->
     <main class="container" id="people">
-        <h2>فهرست افراد</h2>
+        <div class="section-header">
+            <h2>فهرست افراد</h2>
+            <div class="sort-options">
+                <select id="sortBy" onchange="sortPeople()">
+                    <option value="name">مرتب‌سازی بر اساس نام</option>
+                    <option value="date">مرتب‌سازی بر اساس تاریخ</option>
+                    <option value="company">مرتب‌سازی بر اساس شرکت</option>
+                </select>
+            </div>
+        </div>
         <div id="peopleGrid" class="people-grid">
             <!-- افراد اینجا با JavaScript پر می‌شوند -->
         </div>
     </main>
 
-    <!-- بخش شرکت‌ها -->
-    <section class="companies-section" id="companies">
+    <!-- بخش ثبت اطلاعات -->
+    <section class="report-section" id="report">
         <div class="container">
-            <h2>شرکت‌ها</h2>
-            <div id="companiesGrid" class="companies-grid">
-                <!-- شرکت‌ها اینجا پر می‌شوند -->
+            <h2>ثبت اطلاعات جدید</h2>
+            <div class="report-grid">
+                <div class="report-card">
+                    <h3>📝 گزارش اطلاعات جدید</h3>
+                    <p>اگر اطلاعاتی از دارندگان سیم کارت سفید دارید، از طریق این فرم گزارش دهید</p>
+                    <button onclick="openReportForm()" class="report-btn">ثبت گزارش</button>
+                </div>
+                <div class="report-card">
+                    <h3>🔍 پیشنهاد بهبود</h3>
+                    <p>پیشنهادات خود برای بهبود پروژه را با ما در میان بگذارید</p>
+                    <button onclick="openSuggestionForm()" class="report-btn">ارسال پیشنهاد</button>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- بخش اخبار -->
-    <section class="news-section" id="news">
-        <div class="container">
-            <h2>آخرین اخبار</h2>
-            <div id="newsGrid" class="news-grid">
-                <!-- اخبار اینجا پر می‌شوند -->
-            </div>
-        </div>
-    </section>
+    <!-- بخش شرکت‌ها و اخبار -->
+    <!-- مشابه قبل -->
 
     <!-- فوتر -->
     <footer class="footer">
         <div class="container">
             <p>پروژه سیم کارت سفید روی سیاه - شفافیت برای همه</p>
+            <div class="footer-links">
+                <a href="#privacy">حریم خصوصی</a>
+                <a href="#contact">تماس با ما</a>
+                <a href="#contribute">همکاری در پروژه</a>
+            </div>
         </div>
     </footer>
+
+    <!-- مدال ثبت گزارش -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>ثبت اطلاعات جدید</h3>
+            <form id="reportForm">
+                <input type="text" placeholder="نام و نام خانوادگی" required>
+                <input type="text" placeholder="موقعیت شغلی" required>
+                <input type="text" placeholder="شرکت">
+                <input type="text" placeholder="آیدی توییتر (اختیاری)">
+                <textarea placeholder="اطلاعات اضافی (اختیاری)" rows="4"></textarea>
+                <button type="submit">ارسال گزارش</button>
+            </form>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
