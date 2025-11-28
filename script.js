@@ -52,7 +52,7 @@ function renderCategories() {
     }).join('');
 }
 
-// نمایش افراد با طراحی جدید
+// نمایش افراد با طراحی جدید و پروفایل توییتر
 function renderPeople(people = peopleData) {
     const grid = document.getElementById('peopleGrid');
     
@@ -83,23 +83,97 @@ function renderPeople(people = peopleData) {
                     ${company ? `<img src="${company.logo}" alt="${company.name}" class="person-company-logo" title="${company.name}" onerror="this.style.display='none'">` : ''}
                 </div>
                 
-                ${twitter ? `
-                <div class="twitter-info">
-                    <div class="twitter-header">
-                        <strong>@${twitter.username}</strong>
-                        ${twitter.verified ? '<span class="verified-badge">✓</span>' : ''}
-                        ${twitter.accountBasedIn ? `<span class="account-location">📍 ${twitter.accountBasedIn}</span>` : ''}
-                    </div>
-                    <div class="twitter-stats">
-                        <div>عضویت: ${formatDate(twitter.dateJoined)}</div>
-                        <div>نام کاربری تغییر کرده: ${twitter.usernameChanged ? '✅' : '❌'}</div>
-                        <div>اتصال از: ${twitter.connectedVia}</div>
-                    </div>
-                </div>
-                ` : ''}
+                ${twitter ? renderTwitterProfile(twitter, person) : ''}
             </div>
         `;
     }).join('');
+}
+
+// رندر پروفایل توییتر
+function renderTwitterProfile(twitter, person) {
+    const showWarning = twitter.showCountryWarning !== false; // پیش‌فرض true
+    
+    return `
+        <div class="twitter-profile">
+            <div class="twitter-profile-header">
+                <img src="${person.profileImage}" alt="${twitter.displayName}" class="twitter-avatar" onerror="this.src='assets/images/people/default-avatar.png'">
+                <div class="twitter-basic-info">
+                    <div class="twitter-display-name">
+                        ${twitter.displayName}
+                        ${twitter.verified ? '<span class="twitter-verified">✓</span>' : ''}
+                    </div>
+                    <div class="twitter-username">@${twitter.username}</div>
+                </div>
+            </div>
+            
+            <div class="twitter-profile-details">
+                <div class="twitter-detail-item">
+                    <span class="twitter-detail-label">Date joined</span>
+                    <span class="twitter-detail-value">${formatTwitterDate(twitter.dateJoined)}</span>
+                </div>
+                
+                <div class="twitter-detail-item">
+                    <span class="twitter-detail-label">Account based in</span>
+                    <span class="twitter-detail-value">
+                        ${showWarning ? '<span class="twitter-country-warning" onclick="toggleCountryWarning(' + person.id + ')">⚠️</span>' : '<span class="twitter-country-warning disabled" onclick="toggleCountryWarning(' + person.id + ')">⚠️</span>'}
+                        ${twitter.accountBasedIn}
+                    </span>
+                </div>
+                
+                <div class="twitter-detail-item">
+                    <span class="twitter-detail-label">Connected via</span>
+                    <span class="twitter-detail-value twitter-connection">
+                        ${twitter.connectedVia}
+                    </span>
+                </div>
+                
+                ${twitter.usernameChanged ? `
+                <div class="twitter-detail-item">
+                    <span class="twitter-detail-label">Username changed</span>
+                    <span class="twitter-detail-value">Yes</span>
+                </div>
+                ` : ''}
+            </div>
+        </div>
+        
+        <!-- نسخه جمع‌شونده برای نمایش فشرده -->
+        <div class="twitter-info-compact">
+            <div class="twitter-compact-header">
+                <strong>@${twitter.username}</strong>
+                ${twitter.verified ? '<span class="verified-badge">✓</span>' : ''}
+                <button class="twitter-toggle-btn" onclick="toggleTwitterDetails(this)">نمایش جزئیات</button>
+            </div>
+            <div class="twitter-compact-stats" style="display: none;">
+                <div>عضویت: ${formatDate(twitter.dateJoined)}</div>
+                <div>موقعیت: ${twitter.accountBasedIn} ${showWarning ? '⚠️' : ''}</div>
+                <div>نام کاربری تغییر کرده: ${twitter.usernameChanged ? '✅' : '❌'}</div>
+                <div>اتصال از: ${twitter.connectedVia}</div>
+            </div>
+        </div>
+    `;
+}
+
+// تغییر وضعیت هشدار کشور
+function toggleCountryWarning(personId) {
+    const person = peopleData.find(p => p.id === personId);
+    if (person && person.twitter) {
+        person.twitter.showCountryWarning = !person.twitter.showCountryWarning;
+        renderPeople();
+    }
+}
+
+// نمایش/مخفی کردن جزئیات توییتر
+function toggleTwitterDetails(button) {
+    const stats = button.closest('.twitter-info-compact').querySelector('.twitter-compact-stats');
+    const isVisible = stats.style.display !== 'none';
+    
+    if (isVisible) {
+        stats.style.display = 'none';
+        button.textContent = 'نمایش جزئیات';
+    } else {
+        stats.style.display = 'grid';
+        button.textContent = 'پنهان کردن جزئیات';
+    }
 }
 
 // نمایش شرکت‌ها
@@ -292,6 +366,22 @@ function formatDate(dateString) {
     const date = new Date(dateString);
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('fa-IR', options);
+}
+
+// فرمت تاریخ برای توییتر (به سبک توییتر)
+function formatTwitterDate(dateString) {
+    if (!dateString) return 'Unknown';
+    
+    const date = new Date(dateString);
+    const months = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    
+    const month = months[date.getMonth()];
+    const year = date.getFullYear();
+    
+    return `${month} ${year}`;
 }
 
 // بارگذاری اولیه
