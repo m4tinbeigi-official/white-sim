@@ -71,7 +71,7 @@ function renderPeople(people = peopleData) {
                 ${category ? `<div class="person-category" style="background-color: ${category.color}22; color: ${category.color}">${category.name}</div>` : ''}
                 
                 <div class="person-header">
-                    <img src="${person.profileImage}" alt="${person.firstName} ${person.lastName}" class="person-avatar">
+                    <img src="${person.profileImage}" alt="${person.firstName} ${person.lastName}" class="person-avatar" onerror="this.src='assets/images/people/default-avatar.png'">
                     <div class="person-main-info">
                         <h3>${person.firstName} ${person.lastName}</h3>
                         <div class="person-position">${person.position}</div>
@@ -80,7 +80,7 @@ function renderPeople(people = peopleData) {
                             <div><strong>تاریخ فعال‌سازی:</strong> ${formatDate(person.whiteSim.activationDate)}</div>
                         </div>
                     </div>
-                    ${company ? `<img src="${company.logo}" alt="${company.name}" class="person-company-logo" title="${company.name}">` : ''}
+                    ${company ? `<img src="${company.logo}" alt="${company.name}" class="person-company-logo" title="${company.name}" onerror="this.style.display='none'">` : ''}
                 </div>
                 
                 ${twitter ? `
@@ -100,6 +100,38 @@ function renderPeople(people = peopleData) {
             </div>
         `;
     }).join('');
+}
+
+// نمایش شرکت‌ها
+function renderCompanies() {
+    const grid = document.getElementById('companiesGrid');
+    if (!grid) return;
+    
+    grid.innerHTML = companiesData.map(company => {
+        const companyPeople = peopleData.filter(p => p.companyId === company.id);
+        
+        return `
+            <div class="company-card" onclick="viewCompany(${company.id})">
+                <img src="${company.logo}" alt="${company.name}" class="company-logo" onerror="this.style.display='none'">
+                <h3>${company.name}</h3>
+                <p>${companyPeople.length} نفر</p>
+            </div>
+        `;
+    }).join('');
+}
+
+// نمایش اخبار
+function renderNews() {
+    const grid = document.getElementById('newsGrid');
+    if (!grid) return;
+    
+    grid.innerHTML = newsData.map(item => `
+        <div class="news-card">
+            <h3>${item.title}</h3>
+            <p>${item.excerpt}</p>
+            <small>${formatDate(item.date)}</small>
+        </div>
+    `).join('');
 }
 
 // فیلتر بر اساس دسته‌بندی
@@ -200,7 +232,6 @@ function openReportForm() {
 }
 
 function openSuggestionForm() {
-    // می‌توانید مدال جداگانه برای پیشنهادات ایجاد کنید
     alert('فرم پیشنهادات به زودی اضافه خواهد شد');
 }
 
@@ -213,9 +244,20 @@ function setupMobileMenu() {
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const navMenu = document.querySelector('.nav-menu');
     
-    menuBtn.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-    });
+    if (menuBtn && navMenu) {
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuBtn.classList.toggle('active');
+        });
+        
+        // بستن منو با کلیک روی لینک‌ها
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuBtn.classList.remove('active');
+            });
+        });
+    }
 }
 
 // فرم ثبت گزارش
@@ -234,6 +276,24 @@ window.addEventListener('click', function(e) {
     }
 });
 
+// مشاهده صفحه شرکت
+function viewCompany(companyId) {
+    // می‌توانید صفحه جداگانه برای شرکت ایجاد کنید
+    const company = companiesData.find(c => c.id === companyId);
+    if (company) {
+        alert(`صفحه شرکت ${company.name} به زودی اضافه خواهد شد`);
+    }
+}
+
+// فرمت تاریخ
+function formatDate(dateString) {
+    if (!dateString) return 'نامشخص';
+    
+    const date = new Date(dateString);
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('fa-IR', options);
+}
+
 // بارگذاری اولیه
 document.addEventListener('DOMContentLoaded', loadData);
 
@@ -242,3 +302,14 @@ document.getElementById('globalSearch').addEventListener('input', searchPeople);
 document.getElementById('categoryFilter').addEventListener('change', searchPeople);
 document.getElementById('companyFilter').addEventListener('change', searchPeople);
 document.getElementById('verifiedFilter').addEventListener('change', searchPeople);
+
+// بستن منو با اسکرول در موبایل
+window.addEventListener('scroll', () => {
+    const navMenu = document.querySelector('.nav-menu');
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    
+    if (navMenu && navMenu.classList.contains('active')) {
+        navMenu.classList.remove('active');
+        menuBtn.classList.remove('active');
+    }
+});
